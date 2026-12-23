@@ -20,9 +20,59 @@
 </head>
 <body>
 
+  <!-- ========== CINEMATIC OVERLAYS ========== -->
+  <div class="cinema-grain" aria-hidden="true"></div>
+  <div class="cinema-vignette" aria-hidden="true"></div>
+  <div class="cursor-spotlight" id="cursorSpotlight" aria-hidden="true"></div>
+
   <!-- ========== CURSOR ========== -->
   <div class="cursor-dot" id="cursorDot"></div>
   <div class="cursor-outline" id="cursorOutline"></div>
+
+  <!-- ========== CINEMATIC AI INTRO OVERLAY ========== -->
+  <div class="ai-intro" id="aiIntro" role="dialog" aria-modal="true" aria-label="Welcome to Gokuldass Portfolio" hidden>
+    <div class="ai-intro-flash" id="aiIntroFlash" aria-hidden="true"></div>
+
+    <!-- Discreet top-right skip control -->
+    <div class="ai-top-controls">
+      <button type="button" class="ai-ctrl-btn ai-skip-top" id="aiSkipTopBtn" aria-label="Skip intro">
+        <span>Skip</span>
+        <i class="fas fa-forward" aria-hidden="true"></i>
+      </button>
+    </div>
+
+    <!-- Scene 1: Pure Black → Robot Walks Forward → Speaks -->
+    <div class="ai-stage ai-stage-robot" id="aiStageRobot" aria-hidden="true">
+      <div class="walk-floor-glow"></div>
+      <div class="walk-step-ring sr-1"></div>
+      <div class="walk-step-ring sr-2"></div>
+
+      <div class="walk-depth" id="walkDepth">
+        <div class="walk-stride" id="walkStride">
+          <img src="assets/ai/ai-robot-walk.jpg" alt="Futuristic humanoid robot walking forward" class="walk-robot-img" decoding="async" />
+          <div class="walk-eye-glow" aria-hidden="true"></div>
+          <div class="walk-core-glow" aria-hidden="true"></div>
+        </div>
+      </div>
+
+      <div class="walk-subtitle-wrap" id="aiSubtitles" aria-live="polite" hidden>
+        <p class="walk-subtitle" id="aiSubtitleText"></p>
+      </div>
+    </div>
+
+    <!-- Scene 2: MASS ENTRY — Photo + Name ONLY -->
+    <div class="ai-stage ai-stage-identity" id="aiStageIdentity" aria-hidden="true">
+      <div class="mass-spotlight" aria-hidden="true"></div>
+      <div class="mass-ring mr-1" aria-hidden="true"></div>
+      <div class="mass-ring mr-2" aria-hidden="true"></div>
+      <div class="mass-photo-wrap">
+        <img src="gokul.jpg" alt="Gokuldass V" class="mass-photo" />
+        <div class="mass-holo-grid" aria-hidden="true"></div>
+        <div class="mass-holo-scanline" aria-hidden="true"></div>
+      </div>
+      <h2 class="mass-name" id="aiIdName" aria-label="GOKULDASS V"></h2>
+    </div>
+  </div>
 
   <!-- ========== PRELOADER ========== -->
   <div class="preloader" id="preloader">
@@ -39,8 +89,18 @@
     </div>
   </div>
 
-  <!-- ========== PARTICLE CANVAS ========== -->
-  <canvas id="particles-canvas"></canvas>
+  <!-- ========== PARTICLE / NEURAL NETWORK CANVAS ========== -->
+  <canvas id="particles-canvas" aria-hidden="true"></canvas>
+
+  <!-- Subtle Outer-Margin AI Data Streams -->
+  <div class="neural-data-streams" aria-hidden="true">
+    <span class="nds-line nds-1"></span>
+    <span class="nds-line nds-2"></span>
+    <span class="nds-line nds-3"></span>
+    <span class="nds-line nds-4"></span>
+    <span class="nds-line nds-5"></span>
+    <span class="nds-line nds-6"></span>
+  </div>
 
   <!-- ========== NAVBAR ========== -->
   <nav class="navbar" id="navbar">
@@ -68,6 +128,11 @@
   <!-- ========== HERO SECTION ========== -->
   <section class="hero" id="home">
     <div class="hero-grid-overlay"></div>
+    <div class="hero-light-beams" aria-hidden="true">
+      <div class="light-beam beam-1"></div>
+      <div class="light-beam beam-2"></div>
+      <div class="light-beam beam-3"></div>
+    </div>
     <div class="hero-container">
       <div class="hero-content">
         <div class="hero-badge" data-aos="fade-down">
@@ -94,7 +159,7 @@
         </div>
         <div class="hero-stats" data-aos="fade-up" data-aos-delay="500">
           <div class="stat-item">
-            <span class="stat-number" data-target="3">0</span>+
+            <span class="stat-number" data-target="5">0</span>+
             <span class="stat-label">Projects Built</span>
           </div>
           <div class="stat-divider"></div>
@@ -104,8 +169,8 @@
           </div>
           <div class="stat-divider"></div>
           <div class="stat-item">
-            <span class="stat-number cgpa-stat">8.31</span>
-            <span class="stat-label">CGPA (3rd Sem)</span>
+            <span class="stat-number cgpa-stat">8.47</span>
+            <span class="stat-label">CGPA (5th Sem)</span>
           </div>
         </div>
       </div>
@@ -114,8 +179,9 @@
           <div class="avatar-ring ring-1"></div>
           <div class="avatar-ring ring-2"></div>
           <div class="avatar-ring ring-3"></div>
+          <div class="avatar-halo" aria-hidden="true"></div>
           <div class="avatar-glow"></div>
-          <img src="gokul1.jpeg" alt="Gokuldass V Profile" class="avatar-img" id="hero-avatar" />
+          <img src="gokul.jpg" alt="Gokuldass V Profile" class="avatar-img" id="hero-avatar" />
           <div class="avatar-badge">
             <i class="fas fa-brain"></i>
           </div>
@@ -151,7 +217,7 @@
       <div class="about-grid">
         <div class="about-visual" data-aos="fade-right">
           <div class="about-img-wrapper">
-            <img src="gokul1.jpeg" alt="Gokuldass V" class="about-img" />
+            <img src="gokul.jpg" alt="Gokuldass V" class="about-img" />
             <div class="about-img-decor">
               <div class="decor-dot d1"></div>
               <div class="decor-dot d2"></div>
@@ -184,7 +250,7 @@
               <i class="fas fa-layer-group"></i>
               <div>
                 <span class="info-label">Semester</span>
-                <span class="info-value">Currently in 4th Sem · CGPA 8.31</span>
+                <span class="info-value">Currently in 6th Sem · CGPA 8.47</span>
               </div>
             </div>
             <div class="info-row">
@@ -228,119 +294,327 @@
     </div>
   </section>
 
-  <!-- ========== SKILLS SECTION ========== -->
+  <!-- ========== TECHNICAL SKILLS SECTION ========== -->
   <section class="skills section" id="skills">
     <div class="container">
       <div class="section-header" data-aos="fade-up">
-        <span class="section-tag">What I Know</span>
-        <h2 class="section-title">My <span class="gradient-text">Skills</span></h2>
-        <p class="section-subtitle">Technologies and tools I work with</p>
+        <span class="section-tag">Tech Stack</span>
+        <h2 class="section-title">Technical <span class="gradient-text">Skills</span></h2>
+        <p class="section-subtitle">Combining programming, full-stack development and artificial intelligence to build innovative real-world solutions.</p>
       </div>
 
-      <div class="skills-categories" data-aos="fade-up">
-        <div class="skill-category">
-          <div class="skill-cat-header">
-            <div class="skill-cat-icon"><i class="fas fa-code"></i></div>
-            <h3>Programming Languages</h3>
-          </div>
-          <div class="skill-items">
-            <div class="skill-item" data-aos="zoom-in" data-aos-delay="50">
-              <div class="skill-icon-wrap python"><i class="fab fa-python"></i></div>
-              <div class="skill-info">
-                <div class="skill-name-row"><span>Python</span><span class="skill-pct">85%</span></div>
-                <div class="skill-bar"><div class="skill-fill" data-width="85"></div></div>
-              </div>
-            </div>
-            <div class="skill-item" data-aos="zoom-in" data-aos-delay="100">
-              <div class="skill-icon-wrap c-lang"><i class="fas fa-registered"></i></div>
-              <div class="skill-info">
-                <div class="skill-name-row"><span>C Language</span><span class="skill-pct">75%</span></div>
-                <div class="skill-bar"><div class="skill-fill" data-width="75"></div></div>
-              </div>
-            </div>
-            <div class="skill-item" data-aos="zoom-in" data-aos-delay="150">
-              <div class="skill-icon-wrap java"><i class="fab fa-java"></i></div>
-              <div class="skill-info">
-                <div class="skill-name-row"><span>Java</span><span class="skill-pct">60%</span></div>
-                <div class="skill-bar"><div class="skill-fill" data-width="60"></div></div>
-              </div>
-            </div>
-          </div>
+      <!-- Subtle Infinite Tech Marquee Ribbon (pauses on hover) -->
+      <div class="ts-marquee" aria-hidden="true">
+        <div class="ts-marquee-track">
+          <span class="ts-marquee-pill"><i class="fab fa-python"></i> Python</span>
+          <span class="ts-marquee-pill"><i class="fab fa-java"></i> Java</span>
+          <span class="ts-marquee-pill"><i class="fab fa-js"></i> JavaScript</span>
+          <span class="ts-marquee-pill"><i class="fas fa-flask"></i> Flask</span>
+          <span class="ts-marquee-pill"><i class="fab fa-node-js"></i> Node.js</span>
+          <span class="ts-marquee-pill"><i class="fas fa-server"></i> Express.js</span>
+          <span class="ts-marquee-pill"><i class="fas fa-database"></i> MongoDB</span>
+          <span class="ts-marquee-pill"><i class="fas fa-database"></i> MySQL</span>
+          <span class="ts-marquee-pill"><i class="fas fa-wand-magic-sparkles"></i> Gemini API</span>
+          <span class="ts-marquee-pill"><i class="fas fa-book-open"></i> RAG</span>
+          <span class="ts-marquee-pill"><i class="fab fa-bootstrap"></i> Bootstrap 5</span>
+          <span class="ts-marquee-pill"><i class="fab fa-git-alt"></i> Git</span>
+          <span class="ts-marquee-pill"><i class="fab fa-github"></i> GitHub</span>
+          <!-- Duplicate for seamless loop -->
+          <span class="ts-marquee-pill"><i class="fab fa-python"></i> Python</span>
+          <span class="ts-marquee-pill"><i class="fab fa-java"></i> Java</span>
+          <span class="ts-marquee-pill"><i class="fab fa-js"></i> JavaScript</span>
+          <span class="ts-marquee-pill"><i class="fas fa-flask"></i> Flask</span>
+          <span class="ts-marquee-pill"><i class="fab fa-node-js"></i> Node.js</span>
+          <span class="ts-marquee-pill"><i class="fas fa-server"></i> Express.js</span>
+          <span class="ts-marquee-pill"><i class="fas fa-database"></i> MongoDB</span>
+          <span class="ts-marquee-pill"><i class="fas fa-database"></i> MySQL</span>
+          <span class="ts-marquee-pill"><i class="fas fa-wand-magic-sparkles"></i> Gemini API</span>
+          <span class="ts-marquee-pill"><i class="fas fa-book-open"></i> RAG</span>
+          <span class="ts-marquee-pill"><i class="fab fa-bootstrap"></i> Bootstrap 5</span>
+          <span class="ts-marquee-pill"><i class="fab fa-git-alt"></i> Git</span>
+          <span class="ts-marquee-pill"><i class="fab fa-github"></i> GitHub</span>
         </div>
+      </div>
 
-        <div class="skill-category">
-          <div class="skill-cat-header">
-            <div class="skill-cat-icon"><i class="fas fa-globe"></i></div>
-            <h3>Web Technologies</h3>
-          </div>
-          <div class="skill-items">
-            <div class="skill-item" data-aos="zoom-in" data-aos-delay="50">
-              <div class="skill-icon-wrap html"><i class="fab fa-html5"></i></div>
-              <div class="skill-info">
-                <div class="skill-name-row"><span>HTML</span><span class="skill-pct">70%</span></div>
-                <div class="skill-bar"><div class="skill-fill" data-width="70"></div></div>
-              </div>
-            </div>
-            <div class="skill-item" data-aos="zoom-in" data-aos-delay="100">
-              <div class="skill-icon-wrap css-lang"><i class="fab fa-css3-alt"></i></div>
-              <div class="skill-info">
-                <div class="skill-name-row"><span>CSS</span><span class="skill-pct">55%</span></div>
-                <div class="skill-bar"><div class="skill-fill" data-width="55"></div></div>
-              </div>
-            </div>
-          </div>
-        </div>
+      <!-- Bento Grid of 7 Skill Categories (No Percentages) -->
+      <div class="ts-grid" id="technicalSkillsGrid">
 
-        <div class="skill-category">
-          <div class="skill-cat-header">
-            <div class="skill-cat-icon"><i class="fas fa-brain"></i></div>
-            <h3>AI & Core Concepts</h3>
-          </div>
-          <div class="skill-items">
-            <div class="skill-item" data-aos="zoom-in" data-aos-delay="50">
-              <div class="skill-icon-wrap ml"><i class="fas fa-robot"></i></div>
-              <div class="skill-info">
-                <div class="skill-name-row"><span>Machine Learning</span><span class="skill-pct">70%</span></div>
-                <div class="skill-bar"><div class="skill-fill" data-width="70"></div></div>
-              </div>
-            </div>
-            <div class="skill-item" data-aos="zoom-in" data-aos-delay="100">
-              <div class="skill-icon-wrap ds"><i class="fas fa-chart-bar"></i></div>
-              <div class="skill-info">
-                <div class="skill-name-row"><span>Data Science</span><span class="skill-pct">65%</span></div>
-                <div class="skill-bar"><div class="skill-fill" data-width="65"></div></div>
-              </div>
-            </div>
-            <div class="skill-item" data-aos="zoom-in" data-aos-delay="150">
-              <div class="skill-icon-wrap ps"><i class="fas fa-puzzle-piece"></i></div>
-              <div class="skill-info">
-                <div class="skill-name-row"><span>Problem Solving</span><span class="skill-pct">80%</span></div>
-                <div class="skill-bar"><div class="skill-fill" data-width="80"></div></div>
-              </div>
+        <!-- 1. Programming Languages -->
+        <article class="skill-category ts-card" data-accent="cyan">
+          <div class="ts-card-head">
+            <div class="ts-cat-icon"><i class="fas fa-code" aria-hidden="true"></i></div>
+            <div>
+              <h3 class="ts-cat-title">Programming Languages</h3>
+              <p class="ts-cat-sub">Core software &amp; scripting foundations</p>
             </div>
           </div>
-        </div>
+          <div class="ts-tiles">
+            <div class="ts-tile" style="--tile-glow: rgba(248, 152, 32, 0.35);">
+              <div class="ts-logo">
+                <svg viewBox="0 0 24 24" width="28" height="28" aria-hidden="true"><path fill="#73b4e0" d="M8.85 18.02s-.88.51.63.68c1.82.21 2.75.18 4.75-.2 0 0 .53.33 1.26.62-4.49 1.92-10.16-.11-6.64-1.1zm-.55-2.52s-.99.73.52.89c1.94.2 3.47.22 6.13-.29 0 0 .37.37.94.57-5.41 1.58-11.44.12-7.59-1.17z"/><path fill="#fb923c" d="M13.12 11.46c1.09 1.25-.29 2.38-.29 2.38s2.77-1.43 1.5-3.22c-1.19-1.67-2.1-2.5 2.83-5.36 0 0-7.73 1.93-4.04 6.2z"/><path fill="#73b4e0" d="M18.65 19.86s.65.53-.71.95c-2.59.78-10.76 1.02-13.03.03-.82-.35.71-.85 1.2-.95.5-.11.79-.09.79-.09-.91-.64-5.88 1.26-2.52 1.8 9.15 1.48 16.68-.67 14.27-1.74zM9.27 12.88s-4.18.99-1.48 1.35c1.14.15 3.41.12 5.53-.06 1.73-.15 3.47-.46 3.47-.46s-.61.26-1.05.56c-4.25 1.12-12.46.6-10.1-.55 2-.97 3.63-.84 3.63-.84zm7.49 4.19c4.32-2.25 2.32-4.4 0.93-4.11-.34.07-.49.13-.49.13s.13-.2.37-.29c2.75-.97 4.86 2.85-.89 4.37 0 0 .07-.06.08-.1z"/><path fill="#fb923c" d="M14.37 1.5s2.39 2.4-2.27 6.08c-3.74 2.95-.85 4.64-.01 6.57-2.18-1.97-3.78-3.71-2.71-5.32 1.58-2.37 5.95-3.52 4.99-7.33z"/><path fill="#73b4e0" d="M9.67 22.36c4.15.27 10.52-.15 10.67-2.11 0 0-.29.74-3.43 1.33-3.54.67-7.9.59-10.49.16 0 0 .53.44 3.25.62z"/></svg>
+              </div>
+              <span class="ts-name">Java</span>
+            </div>
 
-        <div class="skill-category">
-          <div class="skill-cat-header">
-            <div class="skill-cat-icon"><i class="fas fa-tools"></i></div>
-            <h3>Tools & Platforms</h3>
-          </div>
-          <div class="skills-tools">
-            <div class="tool-chip" data-aos="zoom-in" data-aos-delay="50">
-              <i class="fab fa-github"></i> GitHub
+            <div class="ts-tile" style="--tile-glow: rgba(255, 212, 59, 0.35);">
+              <div class="ts-logo">
+                <svg viewBox="0 0 24 24" width="28" height="28" aria-hidden="true"><path fill="#3776ab" d="M11.9 2C7.1 2 7.4 4.1 7.4 4.1v2.2h4.6v.6H5.6S2.5 6.5 2.5 11.4s2.7 4.7 2.7 4.7h1.6v-2.3s-.1-2.7 2.7-2.7h4.6s2.6 0 2.6-2.5V4.5S17 2 11.9 2zm-2.5 1.5a.85.85 0 1 1 0 1.7.85.85 0 0 1 0-1.7z"/><path fill="#ffd43b" d="M12.1 22c4.8 0 4.5-2.1 4.5-2.1v-2.2H12v-.6h6.4s3.1.4 3.1-4.5-2.7-4.7-2.7-4.7h-1.6v2.3s.1 2.7-2.7 2.7H9.9s-2.6 0-2.6 2.5v4.1S7 22 12.1 22zm2.5-1.5a.85.85 0 1 1 0-1.7.85.85 0 0 1 0 1.7z"/></svg>
+              </div>
+              <span class="ts-name">Python</span>
             </div>
-            <div class="tool-chip" data-aos="zoom-in" data-aos-delay="100">
-              <i class="fas fa-code"></i> VS Code
-            </div>
-            <div class="tool-chip" data-aos="zoom-in" data-aos-delay="150">
-              <i class="fas fa-microchip"></i> IoT / Sensors
-            </div>
-            <div class="tool-chip" data-aos="zoom-in" data-aos-delay="200">
-              <i class="fas fa-project-diagram"></i> Embedded Systems
+
+            <div class="ts-tile" style="--tile-glow: rgba(0, 150, 255, 0.38);">
+              <div class="ts-logo">
+                <svg viewBox="0 0 24 24" width="28" height="28" aria-hidden="true"><path fill="#00599c" d="M12 1.8 3 7v10l9 5.2 9-5.2V7l-9-5.2z"/><path fill="#659ad2" d="M12 1.8 3 7l9 5.2L21 7l-9-5.2z" opacity="0.35"/><path fill="#ffffff" d="M16.2 14.3a4.9 4.9 0 1 1 .03-4.57l-2.34 1.35a2.2 2.2 0 1 0-.02 1.89l2.33 1.33z"/></svg>
+              </div>
+              <span class="ts-name">C</span>
             </div>
           </div>
-        </div>
+        </article>
+
+        <!-- 2. Frontend Development -->
+        <article class="skill-category ts-card" data-accent="amber">
+          <div class="ts-card-head">
+            <div class="ts-cat-icon"><i class="fas fa-laptop-code" aria-hidden="true"></i></div>
+            <div>
+              <h3 class="ts-cat-title">Frontend Development</h3>
+              <p class="ts-cat-sub">Responsive, accessible user interfaces</p>
+            </div>
+          </div>
+          <div class="ts-tiles">
+            <div class="ts-tile" style="--tile-glow: rgba(227, 79, 38, 0.36);">
+              <div class="ts-logo">
+                <svg viewBox="0 0 24 24" width="28" height="28" aria-hidden="true"><path fill="#e34f26" d="M3.2 2h17.6l-1.6 18L12 22l-7.2-2L3.2 2z"/><path fill="#ef652a" d="M12 3.5v16.9l5.8-1.6 1.3-15.3H12z"/><path fill="#fff" d="M12 9.9h4.6l-.3 3.4L12 14.5v2.3l6.2-1.7.8-9.3H12v4.1zm0 4.6-2.3-.6-.2-1.7H7.3l.3 3.4 4.4 1.2v-2.3zm0-8.7v2.2H6.8l.2 2.2H12V9.9H7.1l-.2-2.2-.2-1.9H12z"/></svg>
+              </div>
+              <span class="ts-name">HTML5</span>
+            </div>
+
+            <div class="ts-tile" style="--tile-glow: rgba(38, 77, 228, 0.4);">
+              <div class="ts-logo">
+                <svg viewBox="0 0 24 24" width="28" height="28" aria-hidden="true"><path fill="#264de4" d="M3.2 2h17.6l-1.6 18L12 22l-7.2-2L3.2 2z"/><path fill="#2965f1" d="M12 3.5v16.9l5.8-1.6 1.3-15.3H12z"/><path fill="#fff" d="M12 8.2h4.7l-.2 2H12v2.1h4.3l-.3 3.3L12 16.7v2.2l5.9-1.6.9-11.2H12v2.1zm0 8.5-2.4-.7-.2-1.8H7.2l.3 3.5 4.5 1.2v-2.2zM6.8 6.1 7 8.2h5V6.1H6.8zm.4 4.1.2 2.1H12v-2.1H7.2z"/></svg>
+              </div>
+              <span class="ts-name">CSS3</span>
+            </div>
+
+            <div class="ts-tile" style="--tile-glow: rgba(247, 223, 30, 0.38);">
+              <div class="ts-logo">
+                <svg viewBox="0 0 24 24" width="28" height="28" aria-hidden="true"><rect width="20" height="20" x="2" y="2" rx="3" fill="#f7df1e"/><path fill="#111827" d="M13.5 17.5c.35.58.8 1.02 1.62 1.02.68 0 1.11-.34 1.11-.81 0-.56-.45-.76-1.2-1.09l-.41-.18c-1.19-.51-1.98-1.14-1.98-2.49 0-1.24.94-2.18 2.42-2.18 1.05 0 1.81.37 2.35 1.32l-1.29.83c-.28-.51-.59-.71-1.06-.71-.48 0-.79.31-.79.71 0 .5.31.7 1.02 1.01l.41.18c1.4.6 2.19 1.21 2.19 2.59 0 1.48-1.16 2.3-2.73 2.3-1.53 0-2.51-.73-3-1.68l1.34-.82zm-5.46.15c.26.46.5.85 1.06.85.54 0 .88-.21.88-1.04V11.9h1.65v5.58c0 1.69-.99 2.46-2.44 2.46-1.31 0-2.06-.68-2.45-1.5l1.3-.79z"/></svg>
+              </div>
+              <span class="ts-name">JavaScript</span>
+            </div>
+
+            <div class="ts-tile" style="--tile-glow: rgba(121, 82, 179, 0.42);">
+              <div class="ts-logo">
+                <svg viewBox="0 0 24 24" width="28" height="28" aria-hidden="true"><rect width="20" height="20" x="2" y="2" rx="4" fill="#7952b3"/><path fill="#fff" d="M8.3 6.8h4.2c1.7 0 2.9.85 2.9 2.35 0 1.04-.62 1.85-1.65 2.13v.06c1.3.22 2.08 1.08 2.08 2.35 0 1.72-1.33 2.66-3.36 2.66H8.3V6.8zm2.1 4h1.7c.82 0 1.32-.4 1.32-1.12 0-.68-.47-1.07-1.32-1.07h-1.7v2.19zm0 3.75h1.9c.92 0 1.44-.43 1.44-1.2 0-.77-.52-1.18-1.44-1.18h-1.9v2.38z"/></svg>
+              </div>
+              <span class="ts-name">Bootstrap 5</span>
+            </div>
+
+            <div class="ts-tile" style="--tile-glow: rgba(0, 212, 255, 0.35);">
+              <div class="ts-logo ts-logo-fa" style="color:#38bdf8;"><i class="fas fa-mobile-screen-button" aria-hidden="true"></i></div>
+              <span class="ts-name">Responsive Web Design</span>
+            </div>
+          </div>
+        </article>
+
+        <!-- 3. Backend Development -->
+        <article class="skill-category ts-card" data-accent="emerald">
+          <div class="ts-card-head">
+            <div class="ts-cat-icon"><i class="fas fa-server" aria-hidden="true"></i></div>
+            <div>
+              <h3 class="ts-cat-title">Backend Development</h3>
+              <p class="ts-cat-sub">APIs, routing &amp; server architecture</p>
+            </div>
+          </div>
+          <div class="ts-tiles">
+            <div class="ts-tile" style="--tile-glow: rgba(226, 232, 240, 0.3);">
+              <div class="ts-logo">
+                <svg viewBox="0 0 24 24" width="28" height="28" aria-hidden="true"><path fill="#e2e8f0" d="M9.5 3h5v1.6h-1.1v4.1l4.8 8.7c.6 1.1-.2 2.6-1.5 2.6H7.3c-1.3 0-2.1-1.5-1.5-2.6l4.8-8.7V4.6H9.5V3zm2.7 6.3L8.1 16.8c-.2.4.1.9.5.9h6.8c.4 0 .7-.5.5-.9l-4.1-7.5h.4z"/><circle cx="11.2" cy="15.2" r="0.9" fill="#00d4ff"/><circle cx="13.4" cy="16.4" r="0.7" fill="#00d4ff"/></svg>
+              </div>
+              <span class="ts-name">Python Flask</span>
+            </div>
+
+            <div class="ts-tile" style="--tile-glow: rgba(104, 160, 99, 0.42);">
+              <div class="ts-logo">
+                <svg viewBox="0 0 24 24" width="28" height="28" aria-hidden="true"><path fill="#539e43" d="M12 1.8 3 7v10l9 5.2 9-5.2V7l-9-5.2zm0 2.3 6.9 4v7.9L12 20l-6.9-4V8.1L12 4.1z"/><path fill="#83cd29" d="M12 6.8 7.5 9.4v5.2l4.5 2.6 4.5-2.6V9.4L12 6.8zm0 2.1 2.6 1.5v3.1L12 15l-2.6-1.5v-3.1L12 8.9z"/></svg>
+              </div>
+              <span class="ts-name">Node.js</span>
+            </div>
+
+            <div class="ts-tile" style="--tile-glow: rgba(203, 213, 225, 0.3);">
+              <div class="ts-logo">
+                <svg viewBox="0 0 24 24" width="28" height="28" aria-hidden="true"><rect width="20" height="20" x="2" y="2" rx="4" fill="#1e293b" stroke="#94a3b8" stroke-width="1"/><text x="12" y="15.5" text-anchor="middle" fill="#f1f5f9" font-family="JetBrains Mono, monospace" font-size="9.5" font-weight="700">EX</text></svg>
+              </div>
+              <span class="ts-name">Express.js</span>
+            </div>
+
+            <div class="ts-tile" style="--tile-glow: rgba(0, 212, 255, 0.35);">
+              <div class="ts-logo ts-logo-fa" style="color:#00d4ff;"><i class="fas fa-plug" aria-hidden="true"></i></div>
+              <span class="ts-name">REST APIs</span>
+            </div>
+          </div>
+        </article>
+
+        <!-- 4. Database Technologies -->
+        <article class="skill-category ts-card" data-accent="blue">
+          <div class="ts-card-head">
+            <div class="ts-cat-icon"><i class="fas fa-database" aria-hidden="true"></i></div>
+            <div>
+              <h3 class="ts-cat-title">Database Technologies</h3>
+              <p class="ts-cat-sub">Relational &amp; document data stores</p>
+            </div>
+          </div>
+          <div class="ts-tiles">
+            <div class="ts-tile" style="--tile-glow: rgba(56, 189, 248, 0.36);">
+              <div class="ts-logo ts-logo-fa" style="color:#38bdf8;"><i class="fas fa-table-columns" aria-hidden="true"></i></div>
+              <span class="ts-name">SQL</span>
+            </div>
+
+            <div class="ts-tile" style="--tile-glow: rgba(0, 117, 143, 0.44);">
+              <div class="ts-logo">
+                <svg viewBox="0 0 24 24" width="28" height="28" aria-hidden="true"><ellipse cx="12" cy="6.5" rx="7.5" ry="3" fill="#00758f"/><path fill="#00758f" d="M4.5 6.5v5c0 1.66 3.36 3 7.5 3s7.5-1.34 7.5-3v-5c0 1.66-3.36 3-7.5 3s-7.5-1.34-7.5-3z" opacity="0.88"/><path fill="#f29111" d="M4.5 11.5v5c0 1.66 3.36 3 7.5 3s7.5-1.34 7.5-3v-5c0 1.66-3.36 3-7.5 3s-7.5-1.34-7.5-3z" opacity="0.9"/><ellipse cx="12" cy="6.5" rx="5.2" ry="1.6" fill="#38bdf8" opacity="0.45"/></svg>
+              </div>
+              <span class="ts-name">MySQL</span>
+            </div>
+
+            <div class="ts-tile" style="--tile-glow: rgba(71, 162, 72, 0.44);">
+              <div class="ts-logo">
+                <svg viewBox="0 0 24 24" width="28" height="28" aria-hidden="true"><path fill="#47a248" d="M12.2 2c-.15.6-.7 1.35-1.45 2.08C8.62 6.18 6.8 8.75 6.8 12.1c0 3.35 2.25 6.2 4.78 7.55L12 22h.6l.35-2.3c2.52-1.32 4.65-4.15 4.65-7.6 0-3.4-1.8-6-3.95-8.02C12.92 3.38 12.4 2.65 12.2 2z"/><path fill="#3f8f41" d="M12.2 2v17.65l.4 2.35-.6-2.35c-.12-4.6-.08-11.2.2-17.65z" opacity="0.5"/><path fill="#e2f5e2" d="M11.9 10.2h.4v9.4h-.4z" opacity="0.6"/></svg>
+              </div>
+              <span class="ts-name">MongoDB</span>
+            </div>
+
+            <div class="ts-tile" style="--tile-glow: rgba(14, 165, 233, 0.4);">
+              <div class="ts-logo">
+                <svg viewBox="0 0 24 24" width="28" height="28" aria-hidden="true"><path fill="#003b57" stroke="#38bdf8" stroke-width="1" d="M12 2.5C7 2.5 3 4.1 3 6.1v11.8c0 2 4 3.6 9 3.6s9-1.6 9-3.6V6.1c0-2-4-3.6-9-3.6z"/><path fill="#38bdf8" d="M16.2 5.4c-1.5 1.1-3.1 3.5-4.1 6.7-.5 1.6-.7 3.1-.7 4.4l.7.4c.7-2.8 1.9-5.3 3.4-7.2-.8 1.6-1.4 3.3-1.8 5.2l.8.3c.7-2.8 1.9-5.6 3.5-7.9.3-.5.1-1.3-.3-1.6-.4-.3-1-.1-1.5.3z" opacity="0.92"/></svg>
+              </div>
+              <span class="ts-name">SQLite</span>
+            </div>
+          </div>
+        </article>
+
+        <!-- 5. Artificial Intelligence & Generative AI (Full-width Spotlight Card) -->
+        <article class="skill-category ts-card ts-card-wide" data-accent="violet">
+          <div class="ts-card-head">
+            <div class="ts-cat-icon"><i class="fas fa-brain" aria-hidden="true"></i></div>
+            <div>
+              <h3 class="ts-cat-title">Artificial Intelligence &amp; Generative AI</h3>
+              <p class="ts-cat-sub">Foundational ML, LLM workflows, retrieval pipelines &amp; applied GenAI</p>
+            </div>
+            <span class="ts-focus-badge"><i class="fas fa-wand-magic-sparkles" aria-hidden="true"></i>Core Specialization</span>
+          </div>
+          <div class="ts-tiles ts-tiles-wide">
+            <div class="ts-tile" style="--tile-glow: rgba(0, 212, 255, 0.38);">
+              <div class="ts-logo ts-logo-fa" style="color:#00d4ff;"><i class="fas fa-microchip" aria-hidden="true"></i></div>
+              <span class="ts-name">Artificial Intelligence</span>
+            </div>
+            <div class="ts-tile" style="--tile-glow: rgba(124, 58, 237, 0.42);">
+              <div class="ts-logo ts-logo-fa" style="color:#a78bfa;"><i class="fas fa-chart-line" aria-hidden="true"></i></div>
+              <span class="ts-name">Machine Learning Fundamentals</span>
+            </div>
+            <div class="ts-tile" style="--tile-glow: rgba(56, 189, 248, 0.4);">
+              <div class="ts-logo ts-logo-fa" style="color:#38bdf8;"><i class="fas fa-comments" aria-hidden="true"></i></div>
+              <span class="ts-name">Large Language Models (LLMs)</span>
+            </div>
+            <div class="ts-tile" style="--tile-glow: rgba(236, 72, 153, 0.4);">
+              <div class="ts-logo ts-logo-fa" style="color:#f472b6;"><i class="fas fa-robot" aria-hidden="true"></i></div>
+              <span class="ts-name">AI Agents</span>
+            </div>
+            <div class="ts-tile" style="--tile-glow: rgba(16, 185, 129, 0.4);">
+              <div class="ts-logo ts-logo-fa" style="color:#34d399;"><i class="fas fa-cubes" aria-hidden="true"></i></div>
+              <span class="ts-name">Embeddings</span>
+            </div>
+            <div class="ts-tile" style="--tile-glow: rgba(245, 158, 11, 0.38);">
+              <div class="ts-logo ts-logo-fa" style="color:#fbbf24;"><i class="fas fa-book-open-reader" aria-hidden="true"></i></div>
+              <span class="ts-name">Retrieval-Augmented Generation (RAG)</span>
+            </div>
+            <div class="ts-tile" style="--tile-glow: rgba(96, 165, 250, 0.48);">
+              <div class="ts-logo">
+                <svg viewBox="0 0 24 24" width="28" height="28" aria-hidden="true"><defs><linearGradient id="geminiGrad" x1="0" y1="0" x2="1" y2="1"><stop offset="0%" stop-color="#4285f4"/><stop offset="50%" stop-color="#9b72cb"/><stop offset="100%" stop-color="#d96570"/></linearGradient></defs><path fill="url(#geminiGrad)" d="M12 1.8c.45 4.85 3.35 7.75 10.2 10.2-6.85 2.45-9.75 5.35-10.2 10.2-.45-4.85-3.35-7.75-10.2-10.2C8.65 9.55 11.55 6.65 12 1.8z"/></svg>
+              </div>
+              <span class="ts-name">Google Gemini API</span>
+            </div>
+            <div class="ts-tile" style="--tile-glow: rgba(167, 139, 250, 0.4);">
+              <div class="ts-logo ts-logo-fa" style="color:#c4b5fd;"><i class="fas fa-terminal" aria-hidden="true"></i></div>
+              <span class="ts-name">Prompt Engineering</span>
+            </div>
+          </div>
+        </article>
+
+        <!-- 6. Core Computer Science Concepts -->
+        <article class="skill-category ts-card" data-accent="pink">
+          <div class="ts-card-head">
+            <div class="ts-cat-icon"><i class="fas fa-sitemap" aria-hidden="true"></i></div>
+            <div>
+              <h3 class="ts-cat-title">Core Computer Science Concepts</h3>
+              <p class="ts-cat-sub">Engineering fundamentals &amp; analytical thinking</p>
+            </div>
+          </div>
+          <div class="ts-tiles">
+            <div class="ts-tile" style="--tile-glow: rgba(236, 72, 153, 0.36);">
+              <div class="ts-logo ts-logo-fa" style="color:#f472b6;"><i class="fas fa-object-group" aria-hidden="true"></i></div>
+              <span class="ts-name">Object-Oriented Programming (OOP)</span>
+            </div>
+            <div class="ts-tile" style="--tile-glow: rgba(124, 58, 237, 0.38);">
+              <div class="ts-logo ts-logo-fa" style="color:#a78bfa;"><i class="fas fa-server" aria-hidden="true"></i></div>
+              <span class="ts-name">Database Management Systems (DBMS)</span>
+            </div>
+            <div class="ts-tile" style="--tile-glow: rgba(0, 212, 255, 0.36);">
+              <div class="ts-logo ts-logo-fa" style="color:#38bdf8;"><i class="fas fa-diagram-project" aria-hidden="true"></i></div>
+              <span class="ts-name">Data Structures and Algorithms Fundamentals</span>
+            </div>
+            <div class="ts-tile" style="--tile-glow: rgba(245, 158, 11, 0.36);">
+              <div class="ts-logo ts-logo-fa" style="color:#fbbf24;"><i class="fas fa-lightbulb" aria-hidden="true"></i></div>
+              <span class="ts-name">Problem Solving</span>
+            </div>
+          </div>
+        </article>
+
+        <!-- 7. Developer Tools & Platforms -->
+        <article class="skill-category ts-card" data-accent="cyan">
+          <div class="ts-card-head">
+            <div class="ts-cat-icon"><i class="fas fa-toolbox" aria-hidden="true"></i></div>
+            <div>
+              <h3 class="ts-cat-title">Developer Tools &amp; Platforms</h3>
+              <p class="ts-cat-sub">Version control, editors &amp; deployment</p>
+            </div>
+          </div>
+          <div class="ts-tiles">
+            <div class="ts-tile" style="--tile-glow: rgba(240, 80, 50, 0.42);">
+              <div class="ts-logo">
+                <svg viewBox="0 0 24 24" width="28" height="28" aria-hidden="true"><path fill="#f05032" d="M21.62 11.1 12.9 2.38a1.3 1.3 0 0 0-1.84 0L9.22 4.22l2.31 2.31a1.55 1.55 0 0 1 1.96 1.98l2.22 2.22a1.55 1.55 0 1 1-.93.88l-2.08-2.08v5.45a1.55 1.55 0 1 1-1.28-.05V9.4a1.55 1.55 0 0 1-.84-2.04L8.3 5.14l-5.92 5.96a1.3 1.3 0 0 0 0 1.84l8.72 8.68a1.3 1.3 0 0 0 1.84 0l8.68-8.68a1.3 1.3 0 0 0 0-1.84z"/></svg>
+              </div>
+              <span class="ts-name">Git</span>
+            </div>
+
+            <div class="ts-tile" style="--tile-glow: rgba(226, 232, 240, 0.36);">
+              <div class="ts-logo">
+                <svg viewBox="0 0 24 24" width="28" height="28" aria-hidden="true"><path fill="#f1f5f9" d="M12 2C6.48 2 2 6.58 2 12.23c0 4.52 2.87 8.35 6.84 9.7.5.1.68-.22.68-.49 0-.24-.01-.88-.01-1.72-2.78.62-3.37-1.37-3.37-1.37-.45-1.18-1.11-1.49-1.11-1.49-.91-.64.07-.63.07-.63 1 .07 1.53 1.06 1.53 1.06.89 1.57 2.34 1.12 2.91.86.09-.66.35-1.12.63-1.38-2.22-.26-4.56-1.14-4.56-5.08 0-1.12.39-2.04 1.03-2.76-.1-.26-.45-1.31.1-2.72 0 0 .84-.28 2.75 1.05A9.3 9.3 0 0 1 12 6.95c.85 0 1.71.12 2.51.35 1.91-1.33 2.75-1.05 2.75-1.05.55 1.41.2 2.46.1 2.72.64.72 1.03 1.64 1.03 2.76 0 3.95-2.34 4.82-4.57 5.07.36.32.68.94.68 1.9 0 1.37-.01 2.48-.01 2.81 0 .27.18.6.69.49A10.22 10.22 0 0 0 22 12.23C22 6.58 17.52 2 12 2z"/></svg>
+              </div>
+              <span class="ts-name">GitHub</span>
+            </div>
+
+            <div class="ts-tile" style="--tile-glow: rgba(0, 122, 204, 0.48);">
+              <div class="ts-logo">
+                <svg viewBox="0 0 24 24" width="28" height="28" aria-hidden="true"><path fill="#007acc" d="M17.5 2.2 7.9 11.1 4.2 8.2 2.5 9.2v5.6l1.7 1 3.7-2.9 9.6 8.9 4-1.9V4.1l-4-1.9zm0 5.4v8.8L11.6 12l5.9-4.4z"/></svg>
+              </div>
+              <span class="ts-name">Visual Studio Code</span>
+            </div>
+
+            <div class="ts-tile" style="--tile-glow: rgba(124, 58, 237, 0.45);">
+              <div class="ts-logo">
+                <svg viewBox="0 0 24 24" width="28" height="28" aria-hidden="true"><defs><linearGradient id="agGrad" x1="0" y1="0" x2="1" y2="1"><stop offset="0%" stop-color="#00d4ff"/><stop offset="100%" stop-color="#7c3aed"/></linearGradient></defs><path fill="url(#agGrad)" d="M12 2.5 4.2 19.6c-.3.6.3 1.3.9.9l6.9-4.3 6.9 4.3c.6.4 1.2-.3.9-.9L12 2.5zm0 5.7 3.6 7.9-3.6-2.2-3.6 2.2L12 8.2z"/></svg>
+              </div>
+              <span class="ts-name">Google Antigravity</span>
+            </div>
+
+            <div class="ts-tile" style="--tile-glow: rgba(56, 189, 248, 0.38);">
+              <div class="ts-logo ts-logo-fa" style="color:#38bdf8;"><i class="fas fa-rocket" aria-hidden="true"></i></div>
+              <span class="ts-name">GitHub Pages</span>
+            </div>
+          </div>
+        </article>
+
       </div>
     </div>
   </section>
@@ -349,133 +623,525 @@
   <section class="projects section" id="projects">
     <div class="container">
       <div class="section-header" data-aos="fade-up">
-        <span class="section-tag">What I've Built</span>
-        <h2 class="section-title">My <span class="gradient-text">Projects</span></h2>
-        <p class="section-subtitle">Real-world solutions with meaningful impact</p>
+        <span class="section-tag">Portfolio Showcase</span>
+        <h2 class="section-title">Featured <span class="gradient-text">Projects</span></h2>
+        <p class="section-subtitle">Transforming innovative ideas into practical solutions through Artificial Intelligence, Full Stack Development and Emerging Technologies.</p>
       </div>
 
-      <div class="projects-grid projects-grid-3">
-        <!-- Project 1 -->
-        <div class="project-card" data-aos="fade-up" data-aos-delay="100" id="project-rural-edu">
-          <div class="project-card-glow"></div>
-          <div class="project-header">
-            <div class="project-icon-wrap">
-              <i class="fas fa-graduation-cap"></i>
-            </div>
-            <div class="project-number">01</div>
-          </div>
-          <div class="project-content">
-            <div class="project-tags">
-              <span class="tag">Web Dev</span>
-              <span class="tag">AI</span>
-              <span class="tag">EdTech</span>
-            </div>
-            <h3 class="project-title">Digital Learning Platform for Rural People</h3>
-            <p class="project-description">
-              A platform designed to provide accessible digital education for rural communities, bridging the education gap and promoting digital literacy through AI-powered learning experiences.
-            </p>
-            <div class="project-impact">
-              <div class="impact-badge">
-                <i class="fas fa-globe-asia"></i>
-                <span>Bridges Rural Education Gap</span>
-              </div>
-            </div>
-            <div class="project-tech-stack">
-              <span class="tech-tag"><i class="fas fa-code"></i> Web/App Development</span>
-              <span class="tech-tag"><i class="fas fa-brain"></i> AI Concepts</span>
-            </div>
-          </div>
-          <div class="project-footer">
-            <div class="project-status active">
-              <span class="status-dot"></span> Active Development
-            </div>
-          </div>
-        </div>
+      <!-- Interactive Filter Bar -->
+      <div class="fp-filters" role="tablist" aria-label="Filter projects by category" data-aos="fade-up" data-aos-delay="80">
+        <button type="button" class="fp-filter-btn active" data-filter="all" role="tab" aria-selected="true">
+          <i class="fas fa-layer-group" aria-hidden="true"></i>
+          <span>All Projects</span>
+          <span class="fp-filter-count" data-count="all">5</span>
+        </button>
+        <button type="button" class="fp-filter-btn" data-filter="ai" role="tab" aria-selected="false">
+          <i class="fas fa-brain" aria-hidden="true"></i>
+          <span>Artificial Intelligence</span>
+          <span class="fp-filter-count" data-count="ai">2</span>
+        </button>
+        <button type="button" class="fp-filter-btn" data-filter="fullstack" role="tab" aria-selected="false">
+          <i class="fas fa-cubes" aria-hidden="true"></i>
+          <span>Full Stack Development</span>
+          <span class="fp-filter-count" data-count="fullstack">2</span>
+        </button>
+        <button type="button" class="fp-filter-btn" data-filter="web" role="tab" aria-selected="false">
+          <i class="fas fa-globe" aria-hidden="true"></i>
+          <span>Web Applications</span>
+          <span class="fp-filter-count" data-count="web">3</span>
+        </button>
+        <button type="button" class="fp-filter-btn" data-filter="embedded" role="tab" aria-selected="false">
+          <i class="fas fa-microchip" aria-hidden="true"></i>
+          <span>Embedded Systems</span>
+          <span class="fp-filter-count" data-count="embedded">1</span>
+        </button>
+      </div>
 
-        <!-- Project 2 -->
-        <div class="project-card featured" data-aos="fade-up" data-aos-delay="200" id="project-doorbell">
-          <div class="project-card-glow"></div>
-          <div class="project-header">
-            <div class="project-icon-wrap">
-              <i class="fas fa-bell"></i>
-            </div>
-            <div class="project-number">02</div>
-          </div>
-          <div class="project-content">
-            <div class="project-tags">
-              <span class="tag">IoT</span>
-              <span class="tag">Embedded</span>
-              <span class="tag">Smart Home</span>
-            </div>
-            <h3 class="project-title">Contactless Doorbell System</h3>
-            <p class="project-description">
-              A smart doorbell system using sensors and IoT that allows visitors to alert occupants without physical contact — improving hygiene and safety in homes, hospitals, and public places.
-            </p>
-            <div class="project-impact">
-              <div class="impact-badge">
-                <i class="fas fa-shield-virus"></i>
-                <span>Reduces Germ Transmission</span>
-              </div>
-            </div>
-            <div class="project-tech-stack">
-              <span class="tech-tag"><i class="fas fa-microchip"></i> Sensors / IoT</span>
-              <span class="tech-tag"><i class="fas fa-cogs"></i> Embedded Systems</span>
-            </div>
-          </div>
-          <div class="project-footer">
-            <div class="project-status complete">
-              <span class="status-dot"></span> Completed
-            </div>
-          </div>
-        </div>
+      <!-- Projects Showcase Grid (rendered & enhanced with interactive filtering + modal) -->
+      <div class="fp-grid" id="featuredProjectsGrid">
 
-        <!-- Project 3 -->
-        <div class="project-card" data-aos="fade-up" data-aos-delay="300" id="project-farm-ai">
+        <!-- Project 1: Learn Hub (Primary Featured Card) -->
+        <article class="project-card fp-card fp-featured" data-project-id="learn-hub" data-categories="ai,fullstack" data-accent="cyan" data-aos="fade-up" data-aos-delay="100" id="project-learn-hub">
+          <div class="project-card-glow"></div>
+          <div class="fp-media">
+            <img src="assets/projects/learn-hub.jpg" alt="Learn Hub AI-powered multilingual digital learning platform dashboard concept" class="fp-thumb" loading="lazy" decoding="async" width="1280" height="720" />
+            <div class="fp-media-overlay"></div>
+            <span class="fp-featured-ribbon"><i class="fas fa-star" aria-hidden="true"></i> Featured Project</span>
+            <span class="fp-index-badge">01</span>
+          </div>
+          <div class="fp-body">
+            <div class="fp-meta-row">
+              <span class="fp-category">Artificial Intelligence <span class="fp-sep">|</span> Full Stack Development</span>
+              <span class="fp-status status-featured"><span class="status-dot"></span>Presented &amp; Active</span>
+            </div>
+            <h3 class="fp-title">Learn Hub – AI-Powered Digital Learning Platform</h3>
+            <p class="fp-desc">
+              An intelligent multilingual digital learning platform designed to improve educational accessibility for rural students — connecting students, teachers and parents through interactive learning tools, AI-assisted tutoring and personalized educational resources.
+            </p>
+            <div class="fp-achievement">
+              <i class="fas fa-award" aria-hidden="true"></i>
+              <span>Presented research paper at <strong>ICSIET 2026</strong> and showcased at <strong>CMR THINKFEST 3.0</strong>, Hyderabad.</span>
+            </div>
+            <div class="fp-tech-list" aria-label="Technologies used">
+              <span class="tech-tag"><i class="fab fa-python" aria-hidden="true"></i> Python</span>
+              <span class="tech-tag"><i class="fas fa-flask" aria-hidden="true"></i> Flask</span>
+              <span class="tech-tag"><i class="fas fa-database" aria-hidden="true"></i> SQLite</span>
+              <span class="tech-tag"><i class="fas fa-layer-group" aria-hidden="true"></i> SQLAlchemy</span>
+              <span class="tech-tag"><i class="fas fa-wand-magic-sparkles" aria-hidden="true"></i> Gemini API</span>
+              <span class="tech-tag"><i class="fas fa-book-open" aria-hidden="true"></i> RAG</span>
+              <span class="tech-tag"><i class="fab fa-js" aria-hidden="true"></i> JavaScript</span>
+              <span class="tech-tag"><i class="fas fa-shapes" aria-hidden="true"></i> HTML5 Canvas</span>
+            </div>
+            <div class="fp-actions">
+              <button type="button" class="btn btn-primary fp-details-btn" data-open-project="learn-hub">
+                <i class="fas fa-eye" aria-hidden="true"></i> View Details
+              </button>
+              <div class="fp-external-links" data-links-for="learn-hub"></div>
+            </div>
+          </div>
+        </article>
+
+        <!-- Project 2: Real Estate Management System -->
+        <article class="project-card fp-card" data-project-id="real-estate" data-categories="fullstack,web" data-accent="amber" data-aos="fade-up" data-aos-delay="120" id="project-real-estate">
+          <div class="project-card-glow real-estate"></div>
+          <div class="fp-media">
+            <img src="assets/projects/real-estate.jpg" alt="Real Estate Management System modern property listing and dashboard concept" class="fp-thumb" loading="lazy" decoding="async" width="1280" height="720" />
+            <div class="fp-media-overlay"></div>
+            <span class="fp-index-badge">02</span>
+          </div>
+          <div class="fp-body">
+            <div class="fp-meta-row">
+              <span class="fp-category">Full Stack Web Development</span>
+              <span class="fp-status status-complete"><span class="status-dot"></span>Completed</span>
+            </div>
+            <h3 class="fp-title">Real Estate Management System</h3>
+            <p class="fp-desc">
+              A responsive full-stack real estate management platform that simplifies property listing, property management and customer enquiries through a centralized digital system with separate admin and user dashboards.
+            </p>
+            <div class="fp-tech-list" aria-label="Technologies used">
+              <span class="tech-tag"><i class="fab fa-node-js" aria-hidden="true"></i> Node.js</span>
+              <span class="tech-tag"><i class="fas fa-server" aria-hidden="true"></i> Express.js</span>
+              <span class="tech-tag"><i class="fas fa-database" aria-hidden="true"></i> MongoDB</span>
+              <span class="tech-tag"><i class="fab fa-bootstrap" aria-hidden="true"></i> Bootstrap 5</span>
+              <span class="tech-tag"><i class="fab fa-js" aria-hidden="true"></i> JavaScript</span>
+              <span class="tech-tag"><i class="fas fa-plug" aria-hidden="true"></i> REST APIs</span>
+            </div>
+            <div class="fp-actions">
+              <button type="button" class="btn fp-details-btn" data-open-project="real-estate">
+                <i class="fas fa-eye" aria-hidden="true"></i> View Details
+              </button>
+              <div class="fp-external-links" data-links-for="real-estate"></div>
+            </div>
+          </div>
+        </article>
+
+        <!-- Project 3: Smart Plant Disease Detector -->
+        <article class="project-card fp-card" data-project-id="smart-plant-detector" data-categories="ai,web" data-accent="emerald" data-aos="fade-up" data-aos-delay="180" id="project-smart-plant-detector">
           <div class="project-card-glow farm"></div>
-          <div class="project-header">
-            <div class="project-icon-wrap farm-icon">
-              <i class="fas fa-leaf"></i>
-            </div>
-            <div class="project-number">03</div>
+          <div class="fp-media">
+            <img src="assets/projects/smart-plant-detector.jpg" alt="Smart Plant Disease Detector leaf scanning and agricultural health dashboard concept" class="fp-thumb" loading="lazy" decoding="async" width="1280" height="720" />
+            <div class="fp-media-overlay"></div>
+            <span class="fp-index-badge">03</span>
           </div>
-          <div class="project-content">
-            <div class="project-tags">
-              <span class="tag">AI / ML</span>
-              <span class="tag">Computer Vision</span>
-              <span class="tag">AgriTech</span>
+          <div class="fp-body">
+            <div class="fp-meta-row">
+              <span class="fp-category">Artificial Intelligence <span class="fp-sep">|</span> Agricultural Technology</span>
+              <span class="fp-status status-prototype"><span class="status-dot"></span>Frontend Prototype</span>
             </div>
-            <h3 class="project-title">Farm AI — Plant Disease Detection</h3>
-            <p class="project-description">
-              An AI-powered system that detects plant diseases from leaf images using machine learning and computer vision. Helps farmers identify crop diseases early and take timely action to protect their harvest.
+            <h3 class="fp-title">Smart Plant Disease Detector</h3>
+            <p class="fp-desc">
+              A smart agricultural frontend application for plant leaf uploads, previews and simulated disease analysis — structured cleanly for future CNN/TensorFlow machine learning model integration.
             </p>
-            <div class="project-impact">
-              <div class="impact-badge">
-                <i class="fas fa-seedling"></i>
-                <span>Empowers Farmers with AI</span>
-              </div>
+            <div class="fp-note">
+              <i class="fas fa-info-circle" aria-hidden="true"></i>
+              <span>Uses <strong>simulated AI analysis</strong> in the current frontend; ML backend integration is planned.</span>
             </div>
-            <div class="project-tech-stack">
-              <span class="tech-tag"><i class="fab fa-python"></i> Python</span>
-              <span class="tech-tag"><i class="fas fa-brain"></i> Machine Learning</span>
-              <span class="tech-tag"><i class="fas fa-eye"></i> Computer Vision</span>
+            <div class="fp-tech-list" aria-label="Implemented technologies">
+              <span class="tech-tag"><i class="fab fa-html5" aria-hidden="true"></i> HTML5</span>
+              <span class="tech-tag"><i class="fab fa-css3-alt" aria-hidden="true"></i> CSS3</span>
+              <span class="tech-tag"><i class="fab fa-js" aria-hidden="true"></i> JavaScript</span>
+              <span class="tech-tag tech-planned"><i class="fas fa-clock" aria-hidden="true"></i> Planned: CNN &amp; Flask</span>
+            </div>
+            <div class="fp-actions">
+              <button type="button" class="btn fp-details-btn" data-open-project="smart-plant-detector">
+                <i class="fas fa-eye" aria-hidden="true"></i> View Details
+              </button>
+              <div class="fp-external-links" data-links-for="smart-plant-detector"></div>
             </div>
           </div>
-          <div class="project-footer">
-            <div class="project-status active">
-              <span class="status-dot"></span> In Progress
+        </article>
+
+        <!-- Project 4: EventVerse -->
+        <article class="project-card fp-card" data-project-id="eventverse" data-categories="web" data-accent="pink" data-aos="fade-up" data-aos-delay="120" id="project-eventverse">
+          <div class="project-card-glow eventverse"></div>
+          <div class="fp-media">
+            <img src="assets/projects/eventverse.jpg" alt="EventVerse centralized event management platform dashboard concept" class="fp-thumb" loading="lazy" decoding="async" width="1280" height="720" />
+            <div class="fp-media-overlay"></div>
+            <span class="fp-index-badge">04</span>
+          </div>
+          <div class="fp-body">
+            <div class="fp-meta-row">
+              <span class="fp-category">Web Application Development</span>
+              <span class="fp-status status-concept"><span class="status-dot"></span>Concept &amp; Design</span>
+            </div>
+            <h3 class="fp-title">EventVerse – Event Management System</h3>
+            <p class="fp-desc">
+              A centralized event management system concept designed to simplify event organization, participant coordination and structured registration record management.
+            </p>
+            <div class="fp-note">
+              <i class="fas fa-compass-drafting" aria-hidden="true"></i>
+              <span>Core design &amp; architecture concept; proposed full-stack implementation is unverified/planned.</span>
+            </div>
+            <div class="fp-tech-list" aria-label="Domain focus and proposed stack">
+              <span class="tech-tag"><i class="fas fa-sitemap" aria-hidden="true"></i> Information Mgmt</span>
+              <span class="tech-tag tech-planned"><i class="fab fa-node-js" aria-hidden="true"></i> Node.js (Proposed)</span>
+              <span class="tech-tag tech-planned"><i class="fas fa-database" aria-hidden="true"></i> MySQL (Proposed)</span>
+              <span class="tech-tag tech-planned"><i class="fas fa-file-code" aria-hidden="true"></i> EJS (Proposed)</span>
+            </div>
+            <div class="fp-actions">
+              <button type="button" class="btn fp-details-btn" data-open-project="eventverse">
+                <i class="fas fa-eye" aria-hidden="true"></i> View Details
+              </button>
+              <div class="fp-external-links" data-links-for="eventverse"></div>
             </div>
           </div>
-        </div>
+        </article>
+
+        <!-- Project 5: Contactless Doorbell -->
+        <article class="project-card fp-card" data-project-id="contactless-doorbell" data-categories="embedded" data-accent="blue" data-aos="fade-up" data-aos-delay="180" id="project-contactless-doorbell">
+          <div class="project-card-glow"></div>
+          <div class="fp-media">
+            <img src="assets/projects/contactless-doorbell.jpg" alt="Contactless Doorbell ultrasonic proximity sensor hardware prototype illustration" class="fp-thumb" loading="lazy" decoding="async" width="1280" height="720" />
+            <div class="fp-media-overlay"></div>
+            <span class="fp-index-badge">05</span>
+          </div>
+          <div class="fp-body">
+            <div class="fp-meta-row">
+              <span class="fp-category">Embedded Systems <span class="fp-sep">|</span> Sensor-Based Technology</span>
+              <span class="fp-status status-prototype"><span class="status-dot"></span>Hardware Prototype</span>
+            </div>
+            <h3 class="fp-title">Contactless Doorbell</h3>
+            <p class="fp-desc">
+              A touch-free doorbell prototype using ultrasonic distance sensing to detect nearby visitors and automatically trigger a doorbell without requiring physical contact.
+            </p>
+            <div class="fp-tech-list" aria-label="Technologies used">
+              <span class="tech-tag"><i class="fas fa-wave-square" aria-hidden="true"></i> Ultrasonic Sensor</span>
+              <span class="tech-tag"><i class="fas fa-microchip" aria-hidden="true"></i> Embedded Systems</span>
+              <span class="tech-tag"><i class="fas fa-cogs" aria-hidden="true"></i> Sensor Automation</span>
+            </div>
+            <div class="fp-actions">
+              <button type="button" class="btn fp-details-btn" data-open-project="contactless-doorbell">
+                <i class="fas fa-eye" aria-hidden="true"></i> View Details
+              </button>
+              <div class="fp-external-links" data-links-for="contactless-doorbell"></div>
+            </div>
+          </div>
+        </article>
+
       </div>
+
+      <p class="fp-empty-state" id="fpEmptyState" hidden>No projects found in this category yet.</p>
 
       <div class="projects-cta" data-aos="fade-up">
-        <p>More innovative projects are in the pipeline. Stay tuned!</p>
-        <a href="https://github.com/Gokuldass540" target="_blank" class="btn btn-outline" id="projects-github-btn">
-          <i class="fab fa-github"></i> View on GitHub
+        <p>Explore more repositories and ongoing experiments on my GitHub profile.</p>
+        <a href="https://github.com/Gokuldass540" target="_blank" rel="noopener noreferrer" class="btn btn-outline" id="projects-github-btn">
+          <i class="fab fa-github" aria-hidden="true"></i> Visit GitHub Profile
         </a>
       </div>
     </div>
   </section>
+
+  <!-- Project Details Modal -->
+  <div class="pm-overlay" id="projectModal" role="dialog" aria-modal="true" aria-labelledby="pmTitle" aria-hidden="true">
+    <div class="pm-backdrop" data-close-modal></div>
+    <div class="pm-dialog" role="document">
+      <button type="button" class="pm-close" id="pmCloseBtn" data-close-modal aria-label="Close project details">
+        <i class="fas fa-times" aria-hidden="true"></i>
+      </button>
+
+      <div class="pm-scroll">
+        <div class="pm-hero">
+          <img src="" alt="" id="pmImage" class="pm-hero-img" />
+          <div class="pm-hero-gradient"></div>
+          <div class="pm-hero-info">
+            <div class="pm-badges">
+              <span class="fp-category" id="pmCategory"></span>
+              <span class="fp-status" id="pmStatus"></span>
+            </div>
+            <h3 class="pm-title" id="pmTitle"></h3>
+          </div>
+        </div>
+
+        <div class="pm-content">
+          <div class="pm-achievement" id="pmAchievement" hidden>
+            <i class="fas fa-trophy" aria-hidden="true"></i>
+            <p id="pmAchievementText"></p>
+          </div>
+
+          <div class="pm-notice" id="pmNotice" hidden>
+            <i class="fas fa-info-circle" aria-hidden="true"></i>
+            <p id="pmNoticeText"></p>
+          </div>
+
+          <div class="pm-block">
+            <h4 class="pm-heading"><i class="fas fa-align-left" aria-hidden="true"></i> Project Overview</h4>
+            <p class="pm-text" id="pmOverview"></p>
+          </div>
+
+          <div class="pm-two-col">
+            <div class="pm-subcard">
+              <h4 class="pm-heading"><i class="fas fa-triangle-exclamation" aria-hidden="true"></i> Problem Statement</h4>
+              <p class="pm-text" id="pmProblem"></p>
+            </div>
+            <div class="pm-subcard pm-subcard-accent">
+              <h4 class="pm-heading"><i class="fas fa-lightbulb" aria-hidden="true"></i> Proposed Solution</h4>
+              <p class="pm-text" id="pmSolution"></p>
+            </div>
+          </div>
+
+          <div class="pm-block">
+            <h4 class="pm-heading"><i class="fas fa-list-check" aria-hidden="true"></i> <span id="pmFeaturesLabel">Key Features</span></h4>
+            <ul class="pm-feature-list" id="pmFeatures"></ul>
+          </div>
+
+          <div class="pm-block">
+            <h4 class="pm-heading"><i class="fas fa-layer-group" aria-hidden="true"></i> <span id="pmStackLabel">Technology Stack</span></h4>
+            <div class="pm-tech-grid" id="pmTechStack"></div>
+          </div>
+
+          <div class="pm-block" id="pmPlannedBlock" hidden>
+            <h4 class="pm-heading pm-heading-muted"><i class="fas fa-route" aria-hidden="true"></i> <span id="pmPlannedLabel">Planned / Proposed Stack</span></h4>
+            <div class="pm-tech-grid" id="pmPlannedStack"></div>
+          </div>
+
+          <div class="pm-two-col">
+            <div class="pm-subcard">
+              <h4 class="pm-heading"><i class="fas fa-signal" aria-hidden="true"></i> Implementation Status</h4>
+              <p class="pm-text" id="pmStatusDetail"></p>
+            </div>
+            <div class="pm-subcard">
+              <h4 class="pm-heading"><i class="fas fa-rocket" aria-hidden="true"></i> Future Enhancements</h4>
+              <ul class="pm-mini-list" id="pmEnhancements"></ul>
+            </div>
+          </div>
+
+          <div class="pm-footer-links" id="pmLinks" hidden></div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- ========== PROFESSIONAL EXPERIENCE SECTION ========== -->
+  <section class="experience section" id="experience">
+    <div class="container">
+      <div class="section-header" data-aos="fade-up">
+        <span class="section-tag">Internship Training</span>
+        <h2 class="section-title">Professional <span class="gradient-text">Experience</span></h2>
+        <p class="section-subtitle">Practical industry exposure and hands-on technical learning.</p>
+      </div>
+
+      <div class="exp-timeline">
+        <article class="exp-item" data-aos="fade-up" data-aos-delay="100" id="exp-nextskill">
+          <div class="exp-node" aria-hidden="true">
+            <span class="exp-node-dot"></span>
+          </div>
+
+          <div class="exp-card">
+            <div class="exp-card-top">
+              <div class="exp-brand">
+                <div class="exp-logo" aria-hidden="true">NS</div>
+                <div class="exp-title-group">
+                  <div class="exp-badges-row">
+                    <span class="exp-type-badge"><i class="fas fa-briefcase" aria-hidden="true"></i> Internship Training</span>
+                    <span class="exp-duration-badge"><i class="fas fa-hourglass-half" aria-hidden="true"></i> 15 Days</span>
+                  </div>
+                  <h3 class="exp-role">Full Stack Development Intern</h3>
+                  <p class="exp-org">
+                    <i class="fas fa-building" aria-hidden="true"></i> NextSkill
+                  </p>
+                </div>
+              </div>
+              <div class="exp-period">
+                <i class="fas fa-calendar-alt" aria-hidden="true"></i>
+                <span>May 2026</span>
+              </div>
+            </div>
+
+            <p class="exp-desc">
+              Completed Full Stack Development internship training at NextSkill, gaining practical exposure to web development technologies, application workflows and frontend development.
+            </p>
+
+            <div class="exp-outcomes">
+              <h4 class="exp-outcomes-title">
+                <i class="fas fa-list-check" aria-hidden="true"></i> Key Learning Outcomes
+              </h4>
+              <ul class="exp-outcome-list">
+                <li><i class="fas fa-check-circle" aria-hidden="true"></i><span>Gained foundational knowledge of full-stack web development.</span></li>
+                <li><i class="fas fa-check-circle" aria-hidden="true"></i><span>Practised developing responsive web interfaces.</span></li>
+                <li><i class="fas fa-check-circle" aria-hidden="true"></i><span>Explored frontend and backend application workflows.</span></li>
+                <li><i class="fas fa-check-circle" aria-hidden="true"></i><span>Improved understanding of web application architecture.</span></li>
+                <li><i class="fas fa-check-circle" aria-hidden="true"></i><span>Developed practical programming and problem-solving skills.</span></li>
+              </ul>
+            </div>
+
+            <div class="exp-footer">
+              <div class="exp-tags" aria-label="Focus areas">
+                <span class="tech-tag"><i class="fas fa-layer-group" aria-hidden="true"></i> Full-Stack Web Dev</span>
+                <span class="tech-tag"><i class="fas fa-laptop-code" aria-hidden="true"></i> Frontend Development</span>
+                <span class="tech-tag"><i class="fas fa-mobile-screen-button" aria-hidden="true"></i> Responsive UI</span>
+                <span class="tech-tag"><i class="fas fa-server" aria-hidden="true"></i> Backend Workflows</span>
+                <span class="tech-tag"><i class="fas fa-sitemap" aria-hidden="true"></i> Web Architecture</span>
+              </div>
+              <div class="cert-action-slot" data-cert-slot="nextskill-internship"></div>
+            </div>
+          </div>
+        </article>
+      </div>
+    </div>
+  </section>
+
+  <!-- ========== CERTIFICATIONS SECTION ========== -->
+  <section class="certifications section" id="certifications">
+    <div class="container">
+      <div class="section-header" data-aos="fade-up">
+        <span class="section-tag">Credentials</span>
+        <h2 class="section-title">Certifications &amp; <span class="gradient-text">Professional Learning</span></h2>
+        <p class="section-subtitle">Continuous learning and professional development through recognized certification programmes.</p>
+      </div>
+
+      <!-- Featured Row: NPTEL Certifications (Prominent) -->
+      <div class="cert-group-label" data-aos="fade-up">
+        <i class="fas fa-award" aria-hidden="true"></i>
+        <span>NPTEL Academic Certifications</span>
+      </div>
+
+      <div class="cert-grid cert-grid-nptel">
+        <!-- Certification 1: HCI (Highlighted 91%) -->
+        <article class="cert-card cert-card-featured" data-accent="gold" data-aos="fade-up" data-aos-delay="80" id="cert-hci">
+          <div class="cert-ribbon"><i class="fas fa-star" aria-hidden="true"></i> Top Score</div>
+          <div class="cert-top">
+            <div class="cert-org-badge cert-org-nptel" aria-label="NPTEL">
+              <span class="cert-org-mark">NPTEL</span>
+            </div>
+            <div class="cert-score-pill cert-score-gold" aria-label="Score 91 percent">
+              <span class="cert-score-val">91%</span>
+              <span class="cert-score-lbl">Score</span>
+            </div>
+          </div>
+
+          <div class="cert-body">
+            <span class="cert-category"><i class="fas fa-compass-drafting" aria-hidden="true"></i> Human Computer Interaction &amp; UI/UX</span>
+            <h3 class="cert-title">Human Computer Interaction (HCI)</h3>
+            <p class="cert-issuer"><i class="fas fa-university" aria-hidden="true"></i> Issued by <strong>NPTEL</strong></p>
+            <p class="cert-desc">
+              Completed the NPTEL Human Computer Interaction course, developing an understanding of usability, interaction design and human-centred computing principles.
+            </p>
+          </div>
+
+          <div class="cert-footer" data-cert-slot="nptel-hci"></div>
+        </article>
+
+        <!-- Certification 2: Social Networks (63%) -->
+        <article class="cert-card cert-card-nptel" data-accent="cyan" data-aos="fade-up" data-aos-delay="140" id="cert-social-networks">
+          <div class="cert-top">
+            <div class="cert-org-badge cert-org-nptel" aria-label="NPTEL">
+              <span class="cert-org-mark">NPTEL</span>
+            </div>
+            <div class="cert-score-pill" aria-label="Score 63 percent">
+              <span class="cert-score-val">63%</span>
+              <span class="cert-score-lbl">Score</span>
+            </div>
+          </div>
+
+          <div class="cert-body">
+            <span class="cert-category"><i class="fas fa-diagram-project" aria-hidden="true"></i> Network Analysis &amp; Data Science</span>
+            <h3 class="cert-title">Social Networks</h3>
+            <p class="cert-issuer"><i class="fas fa-university" aria-hidden="true"></i> Issued by <strong>NPTEL</strong></p>
+            <p class="cert-desc">
+              Completed the NPTEL Social Networks course, gaining foundational knowledge of social network structures, relationships, graph-based concepts and network analysis.
+            </p>
+          </div>
+
+          <div class="cert-footer" data-cert-slot="nptel-social-networks"></div>
+        </article>
+      </div>
+
+      <!-- Secondary Row: Coursera Certifications -->
+      <div class="cert-group-label cert-group-secondary" data-aos="fade-up">
+        <i class="fas fa-certificate" aria-hidden="true"></i>
+        <span>Coursera Certifications</span>
+      </div>
+
+      <div class="cert-grid cert-grid-coursera">
+        <!-- Certification 3: Microsoft Excel -->
+        <article class="cert-card" data-accent="blue" data-aos="fade-up" data-aos-delay="80" id="cert-excel">
+          <div class="cert-top">
+            <div class="cert-org-badge cert-org-coursera" aria-label="Coursera">
+              <svg viewBox="0 0 24 24" width="22" height="22" aria-hidden="true"><path fill="#0056d2" d="M12 2C6.48 2 2 6.48 2 12s4.48 10 10 10 10-4.48 10-10S17.52 2 12 2zm0 14.5c-2.48 0-4.5-2.02-4.5-4.5S9.52 7.5 12 7.5c1.55 0 2.92.79 3.72 1.99l-2.16 1.38A2.02 2.02 0 0 0 12 10c-1.1 0-2 .9-2 2s.9 2 2 2c.66 0 1.24-.32 1.6-.82l2.15 1.37A4.48 4.48 0 0 1 12 16.5z"/></svg>
+              <span class="cert-org-text">Coursera</span>
+            </div>
+            <span class="cert-badge-icon" aria-hidden="true"><i class="fas fa-file-excel"></i></span>
+          </div>
+
+          <div class="cert-body">
+            <span class="cert-category"><i class="fas fa-table" aria-hidden="true"></i> Data Handling &amp; Productivity</span>
+            <h3 class="cert-title">Getting Started with Microsoft Excel</h3>
+            <p class="cert-issuer"><i class="fas fa-graduation-cap" aria-hidden="true"></i> Issued by <strong>Coursera</strong></p>
+            <p class="cert-desc">
+              Developed foundational knowledge of Microsoft Excel, spreadsheet operations and structured data handling.
+            </p>
+          </div>
+
+          <div class="cert-footer" data-cert-slot="coursera-excel"></div>
+        </article>
+
+        <!-- Certification 4: Introduction to Python -->
+        <article class="cert-card" data-accent="emerald" data-aos="fade-up" data-aos-delay="140" id="cert-python">
+          <div class="cert-top">
+            <div class="cert-org-badge cert-org-coursera" aria-label="Coursera">
+              <svg viewBox="0 0 24 24" width="22" height="22" aria-hidden="true"><path fill="#0056d2" d="M12 2C6.48 2 2 6.48 2 12s4.48 10 10 10 10-4.48 10-10S17.52 2 12 2zm0 14.5c-2.48 0-4.5-2.02-4.5-4.5S9.52 7.5 12 7.5c1.55 0 2.92.79 3.72 1.99l-2.16 1.38A2.02 2.02 0 0 0 12 10c-1.1 0-2 .9-2 2s.9 2 2 2c.66 0 1.24-.32 1.6-.82l2.15 1.37A4.48 4.48 0 0 1 12 16.5z"/></svg>
+              <span class="cert-org-text">Coursera</span>
+            </div>
+            <span class="cert-badge-icon" aria-hidden="true"><i class="fab fa-python"></i></span>
+          </div>
+
+          <div class="cert-body">
+            <span class="cert-category"><i class="fas fa-code" aria-hidden="true"></i> Programming</span>
+            <h3 class="cert-title">Introduction to Python</h3>
+            <p class="cert-issuer"><i class="fas fa-graduation-cap" aria-hidden="true"></i> Issued by <strong>Coursera</strong></p>
+            <p class="cert-desc">
+              Completed introductory Python programming coursework covering fundamental programming concepts and basic problem-solving techniques.
+            </p>
+          </div>
+
+          <div class="cert-footer" data-cert-slot="coursera-python"></div>
+        </article>
+      </div>
+    </div>
+  </section>
+
+  <!-- Certificate Preview Modal (Supports PDF & Images) -->
+  <div class="cm-overlay" id="certificateModal" role="dialog" aria-modal="true" aria-labelledby="cmTitle" aria-hidden="true">
+    <div class="cm-backdrop" data-close-cert-modal></div>
+    <div class="cm-dialog" role="document">
+      <div class="cm-header">
+        <div class="cm-header-meta">
+          <span class="cm-issuer" id="cmIssuer"></span>
+          <h3 class="cm-title" id="cmTitle"></h3>
+        </div>
+        <div class="cm-header-actions">
+          <a href="#" target="_blank" rel="noopener noreferrer" class="cm-open-ext" id="cmOpenExternal" hidden>
+            <i class="fas fa-arrow-up-right-from-square" aria-hidden="true"></i>
+            <span>Open</span>
+          </a>
+          <button type="button" class="cm-close" id="cmCloseBtn" data-close-cert-modal aria-label="Close certificate preview">
+            <i class="fas fa-times" aria-hidden="true"></i>
+          </button>
+        </div>
+      </div>
+      <div class="cm-viewer" id="cmViewer"></div>
+    </div>
+  </div>
 
   <!-- ========== ACHIEVEMENTS SECTION ========== -->
   <section class="achievements section" id="achievements">
@@ -520,7 +1186,7 @@
               <div class="timeline-content">
                 <span class="timeline-date">Present</span>
                 <h4>Building Tech Solutions</h4>
-                <p>Currently in my 4th semester, actively learning coding, and building impactful AI and software projects.</p>
+                <p>Currently in my 6th semester, actively learning coding, and building impactful AI and software projects.</p>
               </div>
             </div>
           </div>
@@ -741,6 +1407,54 @@
   <button class="back-to-top" id="backToTop" aria-label="Back to top">
     <i class="fas fa-chevron-up"></i>
   </button>
+
+  <!-- ========== PERSISTENT AI PORTFOLIO ASSISTANT ========== -->
+  <div class="gv-assistant" id="gvAssistant">
+    <div class="gv-ai-panel" id="gvAiPanel" role="dialog" aria-label="GV Portfolio Guide" aria-hidden="true">
+      <div class="gv-ai-header">
+        <div class="gv-ai-identity">
+          <div class="gv-ai-avatar" aria-hidden="true">
+            <i class="fas fa-robot"></i>
+          </div>
+          <div>
+            <h3 class="gv-ai-title">GV Portfolio Guide</h3>
+            <p class="gv-ai-disclaimer">Predefined guide &middot; Not a general AI chatbot</p>
+          </div>
+        </div>
+        <div class="gv-ai-head-btns">
+          <button type="button" class="gv-ai-icon-btn" id="gvAiCloseBtn" aria-label="Close portfolio guide" title="Close">
+            <i class="fas fa-times" aria-hidden="true"></i>
+          </button>
+        </div>
+      </div>
+
+      <div class="gv-ai-messages" id="gvAiMessages" aria-live="polite">
+        <div class="gv-ai-msg">
+          Welcome! I'm Gokuldass V's portfolio guide. Select a topic below to jump straight to that section with a quick summary.
+        </div>
+      </div>
+
+      <div class="gv-ai-actions" role="group" aria-label="Quick navigation topics">
+        <button type="button" class="gv-ai-chip" data-guide-topic="about"><i class="fas fa-user" aria-hidden="true"></i> About Gokuldass</button>
+        <button type="button" class="gv-ai-chip" data-guide-topic="projects"><i class="fas fa-code" aria-hidden="true"></i> Explore Projects</button>
+        <button type="button" class="gv-ai-chip" data-guide-topic="skills"><i class="fas fa-brain" aria-hidden="true"></i> Technical Skills</button>
+        <button type="button" class="gv-ai-chip" data-guide-topic="experience"><i class="fas fa-briefcase" aria-hidden="true"></i> Internship Experience</button>
+        <button type="button" class="gv-ai-chip" data-guide-topic="certifications"><i class="fas fa-award" aria-hidden="true"></i> Certifications</button>
+        <button type="button" class="gv-ai-chip" data-guide-topic="contact"><i class="fas fa-envelope" aria-hidden="true"></i> Contact</button>
+      </div>
+
+      <div class="gv-ai-footer">
+        <button type="button" class="gv-ai-replay" id="gvAiReplayIntro">
+          <i class="fas fa-play-circle" aria-hidden="true"></i> Replay Cinematic Intro
+        </button>
+      </div>
+    </div>
+
+    <button type="button" class="gv-ai-fab" id="gvAiToggle" aria-expanded="false" aria-controls="gvAiPanel" aria-label="Open GV Portfolio Guide">
+      <span class="gv-ai-fab-ring" aria-hidden="true"></span>
+      <i class="fas fa-robot" aria-hidden="true"></i>
+    </button>
+  </div>
 
   <script src="script.js"></script>
 </body>
